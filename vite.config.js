@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// En producción se publica en GitHub Pages bajo /hoteles-Jorge/
+// GitHub Pages sirve el sitio bajo /hoteles-Jorge/; Vercel (VERCEL=1) y el modo dev, en la raíz.
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/hoteles-Jorge/' : '/',
+  base: command === 'build' && !process.env.VERCEL ? '/hoteles-Jorge/' : '/',
 }))
