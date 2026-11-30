@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Estadía",
+  "extensions": {
+    "colorMeta": {
+      "post": { "role": "primary", "displayName": "Airmail Red", "canonical": "#c8102e", "tonalRamp": ["#3d0510", "#64081a", "#8c0b23", "#c8102e", "#e04a60", "#ee8594", "#f6bcc4", "#fbe9ec"] },
+      "post-dark": { "role": "primary", "displayName": "Franked Red", "canonical": "#a10c24" },
+      "post-tint": { "role": "primary", "displayName": "Red Wash", "canonical": "#fbe9ec" },
+      "ink": { "role": "secondary", "displayName": "Navy Ink", "canonical": "#16245c", "tonalRamp": ["#0d1840", "#16245c", "#2c3a78", "#4a5684", "#6d78a3", "#9aa5c9", "#d5dbec", "#f4f6fb"] },
+      "ink-deep": { "role": "secondary", "displayName": "Night Ink", "canonical": "#0d1840" },
+      "stamp": { "role": "tertiary", "displayName": "Stamp Gold", "canonical": "#e8b21c", "tonalRamp": ["#3f2f04", "#6b5007", "#97710c", "#c39213", "#e8b21c", "#f0ca5f", "#f7e1a2", "#fcf3dc"] },
+      "seal": { "role": "tertiary", "displayName": "Postal Green", "canonical": "#2a7a5a", "tonalRamp": ["#0b2a1e", "#144531", "#1f6047", "#2a7a5a", "#4f9a7b", "#80b9a1", "#b6d8ca", "#e5f2ec"] },
+      "seal-tint": { "role": "tertiary", "displayName": "Seal Wash", "canonical": "#e5f2ec" },
+      "paper": { "role": "neutral", "displayName": "Airmail Paper", "canonical": "#f4f6fb" },
+      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff" },
+      "ink-soft": { "role": "neutral", "displayName": "Faded Ink", "canonical": "#4a5684" },
+      "line": { "role": "neutral", "displayName": "Ruled Line", "canonical": "#d5dbec" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hotel name on the hotel page; 38px mobile, 56px desktop." },
+      "headline": { "displayName": "Headline", "purpose": "Page H1s; 34px mobile, 44px desktop." },
+      "title": { "displayName": "Title", "purpose": "Section headings, card and booking names (21-24px)." },
+      "body": { "displayName": "Body", "purpose": "Running text and meta; 17px for lead copy." },
+      "label": { "displayName": "Postal Label", "purpose": "Condensed uppercase voice for legends, city meta, nav, badges." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgb(22 36 92 / 0.06), 0 6px 18px -8px rgb(22 36 92 / 0.18)", "purpose": "Resting hotel cards and sheets." },
+      { "name": "lift", "value": "0 2px 4px rgb(22 36 92 / 0.08), 0 16px 32px -12px rgb(22 36 92 / 0.28)", "purpose": "Card hover." },
+      { "name": "stamp-edge", "value": "drop-shadow(0 0 0.75px rgb(22 36 92 / 0.6)) drop-shadow(0 1px 2px rgb(22 36 92 / 0.14))", "purpose": "Printed edge of perforated stamp frames (filter)." },
+      { "name": "button-glow", "value": "0 1px 3px rgb(125 10 28 / 0.35)", "purpose": "Primary button only; soft, never a hard offset lip." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Booking confirmation arrival and postmark stamp." },
+      { "name": "arrive", "value": "500ms, opacity 0 + translateY(8px) to rest", "purpose": "Confirmed booking panel entrance." },
+      { "name": "stamp", "value": "450ms, 200ms delay, scale(1.6) rotate(-4deg) to scale(1) rotate(-10deg)", "purpose": "Postmark landing." },
+      { "name": "button", "value": "150ms background/box-shadow/transform; active translateY(1px)", "purpose": "Button press." },
+      { "name": "card-hover", "value": "200ms ease-out lift; 500ms photo scale 1.03", "purpose": "Hotel card hover." },
+      { "name": "reduced-motion", "value": "durations collapse to 0.01ms", "purpose": "prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Airmail red send action: book, sign in, publish, confirm.",
+      "html": "<button class=\"ds-btn-primary\">Reservar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #c8102e; color: #fff; padding: 10px 16px; border: none; border-radius: 6px; font: 600 16px Barlow, system-ui, sans-serif; box-shadow: 0 1px 3px rgb(125 10 28 / 0.35); cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background: #a10c24; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Secondary solid commit: apply filter, rate stay.",
+      "html": "<button class=\"ds-btn-ink\">Aplicar</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; gap: 8px; background: #16245c; color: #fff; padding: 10px 16px; border: none; border-radius: 6px; font: 600 16px Barlow, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-ink:hover { background: #0d1840; } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet alternative: clear, go back, cancel.",
+      "html": "<button class=\"ds-btn-ghost\">No, volver</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #16245c; padding: 10px 16px; border: 1.5px solid #d5dbec; border-radius: 6px; font: 600 16px Barlow, system-ui, sans-serif; cursor: pointer; transition: border-color 150ms, transform 150ms; } .ds-btn-ghost:hover { border-color: rgb(74 86 132 / 0.6); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text, number, date and search inputs.",
+      "html": "<input class=\"ds-field\" placeholder=\"Buscar hotel por nombre\" />",
+      "css": ".ds-field { width: 100%; background: #fff; color: #16245c; padding: 10px 12px; border: 1.5px solid #d5dbec; border-radius: 6px; font: 400 15px Barlow, system-ui, sans-serif; caret-color: #c8102e; transition: border-color 150ms; } .ds-field::placeholder { color: rgb(74 86 132 / 0.8); } .ds-field:hover { border-color: rgb(74 86 132 / 0.5); } .ds-field:focus { outline: none; border-color: #16245c; } .ds-field:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; } .ds-field[aria-invalid='true'] { border-color: #c8102e; }"
+    },
+    {
+      "name": "City Chip",
+      "kind": "chip",
+      "refersTo": "city-chip-active",
+      "description": "Rail row filtering by city, with ink dot and count.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span><i class=\"ds-dot\" style=\"background:#c8102e\"></i>Cartagena</span><span class=\"ds-count\">4</span></button><button class=\"ds-chip\" aria-pressed=\"false\"><span><i class=\"ds-dot\" style=\"background:#2457d6\"></i>Ciudad de México</span><span class=\"ds-count\">3</span></button></div>",
+      "css": ".ds-chips { width: 264px; background: #f4f6fb; padding: 8px; } .ds-chip { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 8px 12px; border: none; border-radius: 6px; background: transparent; color: #16245c; font: 500 15px Barlow, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-chip span:first-child { display: flex; align-items: center; gap: 10px; } .ds-chip:hover { background: #fff; } .ds-chip[aria-pressed='true'] { background: #16245c; color: #fff; } .ds-dot { width: 10px; height: 10px; border-radius: 9999px; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7); } .ds-count { font-size: 14px; font-variant-numeric: tabular-nums; color: #4a5684; } .ds-chip[aria-pressed='true'] .ds-count { color: rgb(255 255 255 / 0.75); } .ds-chip:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hotel Card",
+      "kind": "card",
+      "refersTo": "hotel-card",
+      "description": "Catalog card: stamp-framed 4:3 photo, city label, name, tabular price, rating.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-stamp\"><div class=\"ds-stamp-paper\"><div class=\"ds-photo\"></div></div></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Casa Taganga</h3><p class=\"ds-label\"><i class=\"ds-dot\" style=\"background:#0b7a7a\"></i>Santa Marta · Colombia</p><div class=\"ds-card-row\"><p><b class=\"ds-price\">$128</b> <span class=\"ds-per\">/ noche</span></p><span class=\"ds-rating\">★ 4,6</span></div></div></a>",
+      "css": ".ds-card { display: block; width: 300px; background: #fff; padding: 10px; border-radius: 8px; color: #16245c; text-decoration: none; font-family: Barlow, system-ui, sans-serif; box-shadow: 0 1px 2px rgb(22 36 92 / 0.06), 0 6px 18px -8px rgb(22 36 92 / 0.18); transition: box-shadow 200ms ease-out, transform 200ms ease-out; } .ds-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(22 36 92 / 0.08), 0 16px 32px -12px rgb(22 36 92 / 0.28); } .ds-card:hover .ds-card-title { color: #c8102e; } .ds-card:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; } .ds-stamp { filter: drop-shadow(0 0 0.75px rgb(22 36 92 / 0.6)) drop-shadow(0 1px 2px rgb(22 36 92 / 0.14)); } .ds-stamp-paper { --hole: 4px; --step: 14px; padding: 9px; background: #fff; -webkit-mask: radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round, linear-gradient(#000 0 0) content-box; mask: radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round, linear-gradient(#000 0 0) content-box; } .ds-photo { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #9aa5c9, #4a5684); } .ds-card-body { padding: 16px 8px 8px; } .ds-label { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font: 600 13px 'Barlow Condensed', Barlow, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #4a5684; } .ds-dot { width: 10px; height: 10px; border-radius: 9999px; } .ds-card-title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; transition: color 150ms; } .ds-card-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; } .ds-card-row p { margin: 0; font-variant-numeric: tabular-nums; } .ds-price { font-size: 26px; line-height: 1; } .ds-per { font-size: 14px; color: #4a5684; } .ds-rating { font-weight: 600; font-size: 15px; color: #2a7a5a; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Sticky navy bar with gold envelope mark, label-voice links, chevron airmail strip beneath.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#e8b21c\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"m3.5 6.5 8.5 6.5 8.5-6.5\"/></svg>Estadía</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Hoteles</a><a href=\"#\">Mis reservas</a></nav></div><div class=\"ds-strip\"></div></header>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 32px; background: #16245c; color: #fff; } .ds-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font: 700 26px Barlow, system-ui, sans-serif; letter-spacing: -0.02em; } .ds-nav { display: flex; gap: 28px; } .ds-nav a { padding: 4px 0; border-bottom: 2px solid transparent; color: rgb(255 255 255 / 0.75); text-decoration: none; font: 600 14px 'Barlow Condensed', Barlow, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; transition: color 150ms; } .ds-nav a:hover { color: #fff; } .ds-nav a[aria-current='page'] { color: #fff; border-color: #e8b21c; } .ds-nav a:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; } .ds-strip { height: 7px; background: repeating-linear-gradient(-45deg, #c8102e 0 12px, #f4f6fb 12px 18px, #16245c 18px 30px, #f4f6fb 30px 36px); }"
+    },
+    {
+      "name": "Postmark",
+      "kind": "custom",
+      "refersTo": "postmark",
+      "description": "Signature: circular cancel carrying check-in/check-out on a confirmed booking, inside the chevron border.",
+      "html": "<div class=\"ds-confirmed\"><svg class=\"ds-postmark\" width=\"132\" height=\"132\" viewBox=\"0 0 140 140\" role=\"img\" aria-label=\"Matasellos\"><defs><path id=\"ds-ring\" d=\"M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0\"/></defs><g fill=\"none\" stroke=\"currentColor\" opacity=\"0.9\"><circle cx=\"70\" cy=\"70\" r=\"64\" stroke-width=\"2.5\"/><circle cx=\"70\" cy=\"70\" r=\"38\" stroke-width=\"1.5\"/></g><text fill=\"currentColor\" opacity=\"0.9\" font-family=\"'Barlow Condensed', sans-serif\" font-weight=\"600\" font-size=\"11.5\" textLength=\"308\" lengthAdjust=\"spacing\"><textPath href=\"#ds-ring\">CARTAGENA · CONFIRMADA · </textPath></text><g fill=\"currentColor\" font-family=\"'Barlow Condensed', sans-serif\" font-weight=\"600\" text-anchor=\"middle\"><text x=\"70\" y=\"62\" font-size=\"15\">14 DIC</text><text x=\"70\" y=\"80\" font-size=\"15\">17 DIC</text><text x=\"70\" y=\"94\" font-size=\"9.5\" letter-spacing=\"1.5\">2026</text></g><path d=\"M58 68.5h24\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.7\"/></svg></div>",
+      "css": ".ds-confirmed { display: inline-block; padding: 24px 32px; background: #fff; border: 7px solid transparent; border-image: repeating-linear-gradient(-45deg, #c8102e 0 12px, #fff 12px 18px, #16245c 18px 30px, #fff 30px 36px) 7; } .ds-postmark { display: block; color: #c8102e; transform: rotate(-10deg); transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-confirmed:hover .ds-postmark { transform: rotate(-4deg) scale(1.04); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Por avión",
+    "overview": "Estadía is dressed as airmail correspondence. The ground is cool, blue-tinted letter paper; the shell is printed in navy ink; the one urgent color is airmail red, reserved for the action that sends something. Hotel photographs are mounted as postage stamps with perforated edges, and a confirmed booking is marked the way a letter is: a chevron envelope border and a circular postmark carrying the check-in and check-out dates.\n\nDensity is that of a working catalog, not a brochure: a left filter rail, a three-column card grid, tabular prices. Hierarchy comes from scale contrast inside one family (Barlow bold at 44 to 56px against 15px body) and from a condensed, tracked uppercase label voice that plays the role of printed postal type. The system rejects the white Booking clone with coral pills and the dark-gold luxury opposite.",
+    "keyCharacteristics": [
+      "Cool paper ground, navy ink shell, airmail red for primary action only.",
+      "Every hotel photo sits in a perforated stamp frame at a shared 4:3 ratio.",
+      "Each city owns one fixed ink, shown as a dot beside its name everywhere.",
+      "Chevron airmail stripe under the header; the full chevron border and postmark mark confirmed bookings only.",
+      "One family (Barlow), two voices: bold sentence-case headings and condensed uppercase labels."
+    ],
+    "rules": [
+      { "name": "The One Red Rule", "body": "Airmail red means \"send\": a primary action, an error, or a live postmark. It never decorates headings or backgrounds.", "section": "colors" },
+      { "name": "The Fixed Ink Rule", "body": "A city's ink never changes between screens and never becomes a surface fill; it is a dot, nothing larger.", "section": "colors" },
+      { "name": "The Postal Label Rule", "body": "Uppercase appears only in the condensed label voice; headings stay sentence case.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Every price, count, rating and date number uses tabular figures.", "section": "typography" },
+      { "name": "The Heading-First Rule", "body": "A heading leads its block; the label meta line (city, status) follows it. No label line sits above a heading.", "section": "typography" },
+      { "name": "The Ink-Tinted Shadow Rule", "body": "Shadows are tinted navy (22 36 92), never neutral black.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mount every hotel photo in the perforated stamp frame at 4:3.",
+      "Do keep Airmail Red (#c8102e) for primary actions, errors and live postmarks.",
+      "Do show a city's ink dot beside its name wherever the city is named.",
+      "Do reserve the full chevron border and postmark for confirmed bookings.",
+      "Do use tabular figures for every number.",
+      "Do tint shadows navy and keep them low.",
+      "Do label fictional data with the dashed \"Datos de demostración\" badge."
+    ],
+    "donts": [
+      "Don't use coral pill buttons on a white page; that is the retired look.",
+      "Don't go dark with gold accents; this world is daylight paper.",
+      "Don't put the chevron border on anything that is not a confirmed booking (the header strip is the only other chevron).",
+      "Don't set headings in uppercase; uppercase belongs to the condensed label voice.",
+      "Don't put a label line above a heading; meta follows the heading.",
+      "Don't give buttons a hard offset shadow; the primary glow is soft (0 1px 3px).",
+      "Don't use Stamp Gold for text on light grounds.",
+      "Don't fill surfaces with city inks."
+    ]
+  }
+}

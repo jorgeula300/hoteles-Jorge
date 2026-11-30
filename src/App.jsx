@@ -1,41 +1,53 @@
-import { Route, Routes } from "react-router-dom"
-import HomePage from "./pages/HomePage"
-import HotelsIdPage from "./pages/HotelsIdPage"
-import RegistrerPage from "./pages/RegistrerPage"
-import LoginPage from "./pages/LoginPage"
-import { getHotelsThunk } from "./store/state/hotels.slice"
-import { useEffect } from "react"
-import { useDispatch } from "react-redux"
-import { useSelector } from "react-redux"
-import PrincipalHeader from "./components/shared/PrincipalHeader"
-import ReservationPage from "./pages/ReservationPage"
-import ProtecterRouter from "./pages/ProtecterRouter"
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { fetchHotels } from './store/state/hotels.slice'
+import SiteHeader from './components/shared/SiteHeader'
+import SiteFooter from './components/shared/SiteFooter'
+import HomePage from './pages/HomePage'
+import HotelPage from './pages/HotelPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+import ReservationsPage from './pages/ReservationsPage'
 
+const ProtectedRoute = () => {
+  const user = useSelector((state) => state.auth.user)
+  const location = useLocation()
+  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />
+}
 
-function App() {
+const NotFound = () => (
+  <div className="mx-auto max-w-xl px-5 py-24 text-center">
+    <h1 className="text-3xl font-bold">Esta página no existe.</h1>
+    <p className="mt-2 text-ink-soft">Revisa el enlace o vuelve al catálogo.</p>
+    <Link to="/" className="btn-ink mt-6">Ver hoteles</Link>
+  </div>
+)
 
-
+const App = () => {
   const dispatch = useDispatch()
+
   useEffect(() => {
-    const url = 'https://hotelsback-production.up.railway.app/hotels'
-    dispatch(getHotelsThunk(url))
-  }
-    , []
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  )
+    dispatch(fetchHotels())
+  }, [dispatch])
 
   return (
-    <div>
-      <PrincipalHeader />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/hotels/:id" element={<HotelsIdPage />} />
-        <Route path="/registrer" element={<RegistrerPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route element={<ProtecterRouter />} >
-          <Route path="/reservations" element={<ReservationPage />} />
-        </Route>
-      </Routes>
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/hotels/:id" element={<HotelPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/registrer" element={<Navigate to="/register" replace />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/reservations" element={<ReservationsPage />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <SiteFooter />
     </div>
   )
 }

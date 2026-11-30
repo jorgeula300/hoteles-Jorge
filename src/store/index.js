@@ -1,8 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
-import hotelsSlice from './state/hotels.slice'
+import hotels from './state/hotels.slice'
+import auth from './state/auth.slice'
 
 export default configureStore({
-    reducer: {
-        hotelsSlice
-    }
+  reducer: { hotels, auth },
 })

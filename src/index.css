@@ -1,3 +1,115 @@
+@import './fonts.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-family: Barlow, system-ui, sans-serif;
+    scrollbar-color: #9aa5c9 #e9edf6;
+  }
+  body {
+    min-height: 100vh;
+  }
+  ::selection {
+    background: #16245c;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  input,
+  textarea,
+  select {
+    caret-color: #c8102e;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Etiquetas en versalitas condensadas, la voz "postal" del sistema */
+  .label {
+    @apply font-label text-[13px] font-semibold uppercase tracking-[0.12em];
+  }
+
+  /* Franja de chevrones del sobre de correo aéreo */
+  .airmail-strip {
+    height: 7px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #c8102e 0 12px,
+      #f4f6fb 12px 18px,
+      #16245c 18px 30px,
+      #f4f6fb 30px 36px
+    );
+  }
+
+  /* Borde de sobre completo: se usa solo en la reserva confirmada */
+  .airmail-border {
+    border: 7px solid transparent;
+    border-image: repeating-linear-gradient(
+        -45deg,
+        #c8102e 0 12px,
+        #fff 12px 18px,
+        #16245c 18px 30px,
+        #fff 30px 36px
+      )
+      7;
+  }
+
+  /* Marco de sello con borde perforado */
+  .stamp {
+    display: block;
+    filter: drop-shadow(0 0 0.75px rgb(22 36 92 / 0.6)) drop-shadow(0 1px 2px rgb(22 36 92 / 0.14));
+  }
+  .stamp-paper {
+    position: relative;
+    --hole: 4px;
+    --step: 14px;
+    padding: 9px;
+    background: #fff;
+    -webkit-mask:
+      radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000) calc(-1 * var(--hole))
+        calc(-1 * var(--hole)) / var(--step) var(--step) round,
+      linear-gradient(#000 0 0) content-box;
+    mask:
+      radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000) calc(-1 * var(--hole))
+        calc(-1 * var(--hole)) / var(--step) var(--step) round,
+      linear-gradient(#000 0 0) content-box;
+  }
+
+  .field {
+    @apply w-full rounded-md border-[1.5px] border-line bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-ink-soft/80 transition-colors hover:border-ink-soft/50 focus:border-ink focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-post;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-semibold transition-[background-color,box-shadow,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-post text-white shadow-[0_1px_3px_rgb(125_10_28_/_0.35)] hover:bg-post-dark;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-white hover:bg-ink-deep;
+  }
+  .btn-ghost {
+    @apply btn border-[1.5px] border-line bg-white text-ink hover:border-ink-soft/60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

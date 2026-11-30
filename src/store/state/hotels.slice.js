@@ -1,26 +1,26 @@
-import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { demoApi } from '../../services/demoApi'
 
-export const hotelsslice = createSlice({
-    name: 'hotels',
-    initialState: null,
-    reducers: {
-        setHotels: (state, action) => {
-            return action.payload;
-        },
+export const fetchHotels = createAsyncThunk('hotels/fetch', () => demoApi.getHotels())
 
-
-    }
+const hotelsSlice = createSlice({
+  name: 'hotels',
+  initialState: { list: [], status: 'idle', error: null },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchHotels.pending, (state) => {
+        state.status = 'loading'
+      })
+      .addCase(fetchHotels.fulfilled, (state, action) => {
+        state.status = 'ready'
+        state.list = action.payload
+      })
+      .addCase(fetchHotels.rejected, (state, action) => {
+        state.status = 'error'
+        state.error = action.error.message
+      })
+  },
 })
 
-export const { setHotels } = hotelsslice.actions;
-
-export default hotelsslice.reducer;
-
-
-
-export const getHotelsThunk = (url) => (dispatch) => {
-    axios.get(url)
-        .then(res => dispatch(setHotels(res.data)))
-        .catch(err => console.log(err))
-}
+export default hotelsSlice.reducer
